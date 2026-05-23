@@ -59,7 +59,7 @@ app.use(cors());
 app.use(express.json());
 
 require("dotenv").config();
-let port = process.env.PORT;
+let port = process.env.PORT || 8000;
 app.use("/uploads/categories", express.static("uploads/categories"));
 app.use("/uploads/subcategories", express.static("uploads/subcategories"));
 app.get("/", (req, res) => {
@@ -194,4 +194,5 @@ app.get(
 );
 app.listen(port, () => {
   console.log("SERVER IS RUNNING ON PORT");
+
 });
